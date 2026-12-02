@@ -39,7 +39,7 @@ export default function Navbar({ theme, toggleTheme, activeSection, onNavigate }
       >
         <div
           className={`flex items-center justify-between rounded-2xl px-4 py-3 transition-all duration-300 sm:px-6 ${
-            scrolled
+            scrolled || mobileOpen
               ? 'glass-card shadow-lg shadow-sky-950/10 dark:shadow-sky-950/40'
               : 'border border-transparent bg-transparent'
           }`}
@@ -118,7 +118,7 @@ export default function Navbar({ theme, toggleTheme, activeSection, onNavigate }
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.2 }}
-              className="glass-card mt-2 rounded-2xl p-3 md:hidden"
+              className="mt-2 rounded-2xl border border-slate-300/80 bg-white/95 p-3 shadow-2xl backdrop-blur-2xl md:hidden dark:border-sky-400/25 dark:bg-[#050B18]/95"
             >
               <ul className="flex flex-col gap-1">
                 {NAV_LINKS.map((link) => {
